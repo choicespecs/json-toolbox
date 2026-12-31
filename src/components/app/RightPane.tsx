@@ -71,7 +71,7 @@ export function RightPane(props: Props) {
   } = props
 
   return (
-    <div className="w-1/2 flex flex-col p-4 overflow-y-auto">
+    <div className="flex-1 min-w-0 min-h-0 flex flex-col bg-background rounded-xl border shadow-sm p-3 overflow-y-auto">
       {showJsonToString && (
         <JsonStringOutputCard value={jsonStringOutput} error={jsonStringError} />
       )}

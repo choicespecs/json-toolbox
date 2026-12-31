@@ -6,8 +6,10 @@ import { useJsonToolboxApp } from "@/features/app/useJsonToolboxApp"
 export default function App() {
   const app = useJsonToolboxApp()
 
+  const split = app.showDiff || app.showAnalyze || app.showVisualize || app.showJsonToString
+
   return (
-    <div className="h-screen w-full flex flex-col overflow-hidden">
+    <div className="h-dvh w-full flex flex-col overflow-hidden">
       <TopBar
         showDiff={app.showDiff}
         setShowDiff={app.setShowDiff}
@@ -25,9 +27,9 @@ export default function App() {
         prettify={app.prettify}
       />
 
-      <div className="flex flex-1 min-h-0">
+      <div className="flex flex-col md:flex-row flex-1 min-h-0 gap-4 p-2 md:p-5 bg-muted">
         {/* Left editor */}
-        <div className="w-1/2 flex flex-col border-r min-h-0">
+        <div className="flex-1 min-w-0 flex flex-col min-h-0 bg-background rounded-xl border shadow-sm overflow-hidden">
           <LeftEditors
             docs={app.docs}
             active={app.active}
@@ -41,7 +43,7 @@ export default function App() {
         </div>
 
         {/* Right side */}
-        <RightPane
+        {split && <RightPane
           showDiff={app.showDiff}
           showAnalyze={app.showAnalyze}
           showVisualize={app.showVisualize}
@@ -65,7 +67,7 @@ export default function App() {
           setAnalyzeExpanded={app.setAnalyzeExpanded}
           onAnalyze={app.handleAnalyze}
           onClearAnalyze={app.clearAnalyze}
-        />
+        />}
       </div>
     </div>
   )
